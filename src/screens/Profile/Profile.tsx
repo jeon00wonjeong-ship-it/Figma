@@ -4,8 +4,8 @@ import {
   SettingsIcon,
   Share2Icon,
 } from "lucide-react";
-import { Button } from "../../components/ui/button";
-import { Input } from "../../components/ui/input";
+import { Button } from "../../components/button";
+import { Input } from "../../components/input";
 import { AcademicBackgroundSection } from "./sections/AcademicBackgroundSection";
 import { BottomNavigationSection } from "./sections/BottomNavigationSection";
 import { ProfessionalExperienceSection } from "./sections/ProfessionalExperienceSection";

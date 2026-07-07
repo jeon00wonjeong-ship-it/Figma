@@ -1,31 +1,33 @@
+import {
+  BriefcaseBusinessIcon,
+  HomeIcon,
+  RouteIcon,
+  SquarePlusIcon,
+  UsersIcon,
+} from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../../../components/ui/button";
 
 const navigationItems = [
   {
     label: "Home",
-    iconSrc: "/container-3.svg",
-    iconClassName: "h-auto w-auto",
+    icon: HomeIcon,
   },
   {
     label: "My Network",
-    iconSrc: "/container-16.svg",
-    iconClassName: "h-auto w-auto",
+    icon: UsersIcon,
   },
   {
     label: "Post",
-    iconSrc: "/container-7.svg",
-    iconClassName: "h-auto w-auto",
+    icon: SquarePlusIcon,
   },
   {
     label: "Roadmap",
-    iconSrc: "/container-13.svg",
-    iconClassName: "h-[18px] w-[18px]",
+    icon: RouteIcon,
   },
   {
     label: "Jobs",
-    iconSrc: "/container-1.svg",
-    iconClassName: "h-auto w-auto",
+    icon: BriefcaseBusinessIcon,
   },
 ] as const;
 
@@ -38,34 +40,48 @@ export const BottomNavigationSection = (): JSX.Element => {
       className="w-full border-t border-[#c1c6d4] bg-white shadow-[0px_-2px_10px_#0000000d]"
     >
       <ul className="grid min-h-[63px] w-full grid-cols-5">
-        {navigationItems.map((item) => (
-          <li key={item.label} className="flex">
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => setActiveItem(item.label)}
-              className="h-auto min-h-[63px] w-full rounded-none px-1 py-2 text-[#414752] hover:bg-transparent hover:text-[#414752]"
-              aria-current={activeItem === item.label ? "page" : undefined}
-            >
-              <span className="flex flex-col items-center justify-center gap-0.5">
-                <img
-                  className={item.iconClassName}
-                  alt={item.label}
-                  src={item.iconSrc}
-                />
-                <span
-                  className={`whitespace-nowrap text-[10px] leading-[15px] font-normal text-[#414752] ${
-                    item.label === "Roadmap"
-                      ? "[font-family:'Inter',Helvetica]"
-                      : "[font-family:'Actor',Helvetica]"
-                  }`}
-                >
-                  {item.label}
+        {navigationItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeItem === item.label;
+
+          return (
+            <li key={item.label} className="flex">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setActiveItem(item.label)}
+                className={`h-auto min-h-[63px] w-full rounded-none border-t-2 px-1 py-2 hover:bg-transparent ${
+                  isActive
+                    ? "border-[#004e99] text-[#004e99]"
+                    : "border-transparent text-[#414752] hover:text-[#414752]"
+                }`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                <span className="flex flex-col items-center justify-center gap-0.5">
+                  <Icon
+                    className={`h-5 w-5 ${
+                      isActive ? "text-[#004e99]" : "text-[#414752]"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className={`whitespace-nowrap text-[10px] leading-[15px] ${
+                      isActive
+                        ? "font-bold text-[#004e99]"
+                        : "font-normal text-[#414752]"
+                    } ${
+                      item.label === "Roadmap"
+                        ? "[font-family:'Inter',Helvetica]"
+                        : "[font-family:'Actor',Helvetica]"
+                    }`}
+                  >
+                    {item.label}
+                  </span>
                 </span>
-              </span>
-            </Button>
-          </li>
-        ))}
+              </Button>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

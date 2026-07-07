@@ -1,5 +1,8 @@
-import { Button } from "../../../../components/ui/button";
-import { Card, CardContent } from "../../../../components/ui/card";
+import { MoreHorizontalIcon, PencilIcon } from "lucide-react";
+import { Button } from "../../../../components/button";
+import { Card, CardContent } from "../../../../components/card";
+import coverpic from "../../funny-monkeys-animals-wallpaper-preview.jpg";
+import profilepic from "../../TakeMyMoney.jpg";
 
 const profileData = {
   name: "Sims Rice",
@@ -7,9 +10,8 @@ const profileData = {
   location: "London, United Kingdom",
   contactLabel: "Contact info",
   connections: "500+ connections",
-  coverPhoto: "/cover-photo.svg",
-  profileImage:
-    "..//ab6axubxkittsqzwpbtsd-sicusn4axijoqet1v23h--rpc0y4-t353gvv8gyu23.png",
+  coverPhoto: coverpic,
+  profileImage: profilepic,
   actions: ["Open to", "Add section"],
 };
 
@@ -20,11 +22,11 @@ export const UserProfileHeaderSection = (): JSX.Element => {
         <CardContent className="p-0">
           <div className="relative w-full">
             <img
-              className="block h-32 w-full object-cover"
+              className="block h-64 w-full object-cover"
               alt="Cover photo"
               src={profileData.coverPhoto}
             />
-            <div className="absolute left-4 top-[76px] z-10 h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-white shadow-[0px_2px_4px_-2px_#0000001a,0px_4px_6px_-1px_#0000001a]">
+            <div className="absolute left-4 top-[205px] z-10 h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-white shadow-[0px_2px_4px_-2px_#0000001a,0px_4px_6px_-1px_#0000001a]">
               <img
                 className="h-full w-full object-cover"
                 alt={profileData.name}
@@ -35,23 +37,23 @@ export const UserProfileHeaderSection = (): JSX.Element => {
               <button
                 type="button"
                 aria-label="Edit cover photo"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d0d7de] bg-white shadow-sm"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d0d7de] bg-white text-[#004e99] shadow-sm"
               >
-                <img className="h-5 w-5" alt="" src="/button.svg" />
+                <PencilIcon className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
-          <div className="px-4 pb-6 pt-14">
-            <div className="flex justify-end">
+          <div className="relative px-4 pb-6 pt-16">
+            <div className="absolute right-4 top-3">
               <button
                 type="button"
                 aria-label="Edit profile"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d0d7de] bg-white shadow-sm"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d0d7de] bg-white text-[#414752] shadow-sm"
               >
-                <img className="h-5 w-5" alt="" src="/button.svg" />
+                <PencilIcon className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-            <header className="mt-3 flex flex-col gap-1">
+            <header className="flex flex-col gap-1">
               <h1 className="[font-family:'Inter',Helvetica] text-2xl font-normal leading-8 tracking-[-0.24px] text-[#1b1c1a]">
                 {profileData.name}
               </h1>
@@ -63,7 +65,7 @@ export const UserProfileHeaderSection = (): JSX.Element => {
                   {profileData.location}
                 </span>
                 <span className="[font-family:'Inter',Helvetica] font-normal tracking-[0] text-[#414752]">
-                  •
+                  {"\u2022"}
                 </span>
                 <button
                   type="button"
@@ -96,9 +98,9 @@ export const UserProfileHeaderSection = (): JSX.Element => {
               <button
                 type="button"
                 aria-label="More actions"
-                className="ml-auto flex h-8 w-8 items-center justify-center"
+                className="ml-auto flex h-8 w-8 items-center justify-center rounded-full border border-[#c1c6d4] text-[#414752]"
               >
-                <img className="block" alt="More actions" src="/button.svg" />
+                <MoreHorizontalIcon className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { PencilIcon } from "lucide-react";
 import { Button } from "../../../../components/ui/button";
 import { Card, CardContent } from "../../../../components/ui/card";
 
@@ -23,7 +24,7 @@ export const ProfileSummarySection = (): JSX.Element => {
               className="h-8 w-8 shrink-0 p-0 text-[#414752] hover:bg-transparent hover:text-[#1b1c1a]"
               aria-label="Edit About"
             >
-              <img className="h-5 w-5" alt="Edit" src="/container-8.svg" />
+              <PencilIcon className="h-5 w-5" aria-hidden="true" />
             </Button>
           </header>
           <div className="text-sm font-normal leading-[22.8px] tracking-[0] text-[#414752] [font-family:'Inter',Helvetica]">
